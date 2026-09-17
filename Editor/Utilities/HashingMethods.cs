@@ -285,6 +285,7 @@ namespace UnityEditor.Build.Pipeline.Utilities
 
         internal static HashAlgorithm GetHashAlgorithm()
         {
+#pragma warning disable SYSLIB0021 // MD5CryptoServiceProvider is obsolete in .NET 6+
 #if UNITY_2020_1_OR_NEWER
             // New projects on 2021.1 will default useSpookyHash to true
             // Upgraded projects will remain false until they choose to switch
@@ -292,6 +293,7 @@ namespace UnityEditor.Build.Pipeline.Utilities
 #else
             return new MD5CryptoServiceProvider();
 #endif
+#pragma warning restore SYSLIB0021
         }
 
         internal static HashAlgorithm GetHashAlgorithm(Type type)
@@ -314,7 +316,9 @@ namespace UnityEditor.Build.Pipeline.Utilities
                 return SpookyHash.Create();
 
             // TODO: allow user created HashAlgorithms?
+#pragma warning disable SYSLIB0045 // HashAlgorithm.Create(string) is obsolete in .NET 7+.
             var alggorithm = HashAlgorithm.Create(type.FullName);
+#pragma warning restore SYSLIB0045
             if (alggorithm == null)
                 throw new NotImplementedException("Unable to create hash algorithm: '" + type.FullName + "'.");
             return alggorithm;

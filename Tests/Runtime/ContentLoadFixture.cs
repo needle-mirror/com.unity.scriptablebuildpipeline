@@ -206,6 +206,14 @@ namespace UnityEditor.Build.Pipeline.Tests.ContentLoad
         public void Setup()
         {
 #if UNITY_EDITOR
+            // Building the test content compiles player scripts, which requires the player build
+            // support for the active build target to be installed. Without it the content cannot
+            // be built and the tests are skipped anyway (see [RequirePlatformSupport] usage), but
+            // this prebuild setup still runs for skipped tests, so it must not attempt the build.
+            var target = EditorUserBuildSettings.activeBuildTarget;
+            if (!BuildPipeline.IsBuildTargetSupported(BuildPipeline.GetBuildTargetGroup(target), target))
+                return;
+
             DefaultBuild();
 #endif
         }

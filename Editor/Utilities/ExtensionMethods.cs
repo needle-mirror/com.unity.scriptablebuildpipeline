@@ -13,7 +13,9 @@ namespace UnityEditor.Build.Pipeline.Utilities
     struct ObjectTypes
     {
         public ObjectIdentifier ObjectID;
+#pragma warning disable UAC1001
         public Type[] Types;
+#pragma warning restore UAC1001
 
         public ObjectTypes(ObjectIdentifier objectID, Type[] types)
         {
